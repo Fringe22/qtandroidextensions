@@ -1,3 +1,7 @@
+equals(QT_MAJOR_VERSION, 5){
+    QT += androidextras
+}
+
 HEADERS += \
     QOpenGLTextureHolder.h \
     QAndroidOffscreenView.h \

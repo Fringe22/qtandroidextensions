@@ -1,7 +1,9 @@
-android-g++ {
+android-* {
 
     INCLUDEPATH += $$PWD
-    QT += androidextras
+    equals(QT_MAJOR_VERSION, 5){
+        QT += androidextras
+    }
 
     HEADERS += \
         $$PWD/QJniHelpers.h \

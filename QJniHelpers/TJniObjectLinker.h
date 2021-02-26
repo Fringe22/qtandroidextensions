@@ -44,6 +44,12 @@
 #include <QtCore/QSet>
 #include <QtCore/QSharedPointer>
 #include <QtCore/QCoreApplication>
+
+#if QT_VERSION_MAJOR >=6
+#include <QJniObject>
+
+#endif
+
 #include "QJniHelpers.h"
 #include "QAndroidQPAPluginGap.h"
 
@@ -226,7 +232,16 @@ QJniObject * nativeClass::jni() const                                           
 {                                                                                                                                           \
 	Q_ASSERT(isJniReady());                                                                                                                 \
 	return jniLinker_->handler();                                                                                                           \
-}                                                                                                                                           \
+}
+
+#if QT_VERSION_MAJOR>=6
+QJniClass * nativeClass::jniClass() const                                                                                                       \
+{                                                                                                                                           \
+    Q_ASSERT(isJniReady());                                                                                                                 \
+    return jniLinker_->handler();                                                                                                           \
+}
+
+#endif
                                                                                                                                             \
 void nativeClass::getNativeMethods(QByteArray & javaFullClassName, const JNINativeMethod ** methods_list, size_t & sizeof_methods_list)     \
 {                                                                                                                                           \

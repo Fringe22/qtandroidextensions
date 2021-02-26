@@ -111,7 +111,7 @@ QString QAndroidWifiDataProvider::getSignalsData()
 		return jni()->callString("getLastWifiScanResultsTable");
 	}
 
-	return QString::null;
+    return QString();
 }
 
 
@@ -124,8 +124,11 @@ bool QAndroidWifiDataProvider::RetrieveData(WifiDataList & data)
 	{
 		return false;
 	}
-
+#if QT_VERSION_MAJOR < 6
 	QStringList tablelist = table.split(QChar('\n'), QString::SkipEmptyParts);
+#else
+    QStringList tablelist = table.split(QChar('\n'), Qt::SkipEmptyParts);
+#endif
 	
 	if(!tablelist.size())
 	{
@@ -136,7 +139,11 @@ bool QAndroidWifiDataProvider::RetrieveData(WifiDataList & data)
 	
 	for(int i=0; i<tablelist.size(); i++)
 	{
-		QStringList entry = tablelist.at(i).split(QChar('\t'), QString::KeepEmptyParts);
+#if QT_VERSION_MAJOR < 6
+        QStringList entry = tablelist.at(i).split(QChar('\t'), QString::KeepEmptyParts);
+#else
+        QStringList entry = tablelist.at(i).split(QChar('\t'), Qt::KeepEmptyParts);
+#endif
 
 		if (entry.size() < 4)
 		{

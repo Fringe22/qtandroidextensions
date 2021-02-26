@@ -37,6 +37,7 @@
 
 #include <unistd.h>
 #include <sys/types.h>
+#include <QRecursiveMutex>
 #include "QJniHelpers.h"
 #include "QAndroidQPAPluginGap.h"
 
@@ -81,8 +82,8 @@ public:
 	}
 };
 
-
-static QMutex g_PreloadedClassesMutex(QMutex::Recursive);
+static QRecursiveMutex g_PreloadedClassesMutex;
+//static QMutex g_PreloadedClassesMutex(QMutex::Recursive);
 static PreloadedClasses g_PreloadedClasses;
 static QThreadStorage<QJniEnvPtrThreadDetacher*> g_JavaThreadDetacher;
 static QJniClassUnloader g_class_unloader_;

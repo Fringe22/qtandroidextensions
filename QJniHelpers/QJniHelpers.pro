@@ -4,9 +4,9 @@ QT += core
 
 # DEFINES += QJNIHELPERS_VERBOSE_LOG
 
-android-g++ {
+android-* {
 
     CONFIG(android_autolink_grym): DEFINES += QJNIHELPERS_GRYM
 }
 
-include(files.pri)
+include(QJniHelpers.pri)

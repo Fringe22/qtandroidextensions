@@ -39,8 +39,12 @@
 #include <QtCore/QRect>
 #include <QtCore/QRectF>
 #include <QtCore/QSharedPointer>
+#if QT_VERSION_MAJOR<6
 #include <QtOpenGL/QGLShaderProgram>
-
+#else
+#include <QtOpenGL/QOpenGLShaderProgram>
+typedef QOpenGLShaderProgram QGLShaderProgram;
+#endif
 /*!
  * This class:
  * 1. Holds OpenGL texture id, allocates and deallocates it when needed.

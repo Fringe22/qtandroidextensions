@@ -50,7 +50,7 @@ class QAndroidOffscreenViewGraphicsWidget
 {
 	Q_OBJECT
 public:
-	QAndroidOffscreenViewGraphicsWidget(QAndroidOffscreenView * view, bool interactive, QGraphicsItem *parent = 0, Qt::WindowFlags wFlags = 0);
+    QAndroidOffscreenViewGraphicsWidget(QAndroidOffscreenView * view, bool interactive, QGraphicsItem *parent = 0, Qt::WindowFlags wFlags = Qt::Widget );
 	virtual ~QAndroidOffscreenViewGraphicsWidget();
 
 	virtual void setVisible(bool visible);

@@ -42,6 +42,8 @@
 
 #if QT_VERSION < 0x050000 && defined(QJNIHELPERS_GRYM)
 	#define QPA_QT4GRYM
+#elif QT_VERSION >= 0x060000
+    #define QPA_QT6
 #elif QT_VERSION >= 0x050000
 	#define QPA_QT5
 #else
@@ -57,6 +59,8 @@
 #if defined(QPA_QT4GRYM)
 	// Exported from QtAndroidCore
 	extern JavaVM * qt_android_get_java_vm();
+#elif defined (QPA_QT6)
+    #include <QJniEnvironment>
 #elif QT_VERSION >= 0x050000
 	#include <QtAndroidExtras/QAndroidJniEnvironment>
 #else
@@ -74,6 +78,11 @@
 	static const char * const c_activity_getter_class_name = "org/qtproject/qt5/android/QtNative";
 	static const char * const c_activity_getter_method_name = "activity";
 	static const char * const c_activity_getter_result_name = "android/app/Activity";
+#elif defined(QPA_QT6)
+    //! \todo If we make another plugin for Qt 5, this place might need an update!
+    static const char * const c_activity_getter_class_name = "org/qtproject/qt/android/QtNative";
+    static const char * const c_activity_getter_method_name = "activity";
+    static const char * const c_activity_getter_result_name = "android/app/Activity";
 #else
 	#error "Unimplemented QPA case"
 #endif
@@ -92,9 +101,11 @@ JavaVM * detectJavaVM()
 {
 	#if defined(QPA_QT4GRYM)
 		return qt_android_get_java_vm();
-	#elif defined(QPA_QT5)
+    #elif defined(QPA_QT5)
 		return QAndroidJniEnvironment::javaVM();
-	#else
+    #elif defined(QPA_QT6)
+    return QJniEnvironment::javaVM();
+    #else
 		#error "Unimplemented QPA case"
 	#endif
 }
@@ -234,6 +245,10 @@ void preloadJavaClass(const char * class_name)
 		#elif defined(QPA_QT5)
 			QAndroidJniObject::callStaticMethod<void>(c_class_name, c_method_name, "(Ljava/lang/String;)V",
 				QJniLocalRef(jep, class_name).jObject());
+        #elif defined (QPA_QT6)
+            QJniClass(c_class_name).callStaticVoid( c_method_name,c_class_name);
+        #elif
+            #error "Undefined call static method"
 		#endif
 	}
 	catch (const std::exception & e)

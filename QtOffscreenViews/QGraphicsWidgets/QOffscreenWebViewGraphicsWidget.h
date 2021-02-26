@@ -48,7 +48,7 @@ public:
 		bool interactive = true,
 		const QSize & def_size = QSize(512, 512),
 		QGraphicsItem *parent = 0,
-		Qt::WindowFlags wFlags = 0);
+        Qt::WindowFlags wFlags = Qt::Widget);
 
 	QAndroidOffscreenWebView * androidOffscreenWebView() { return static_cast<QAndroidOffscreenWebView*>(androidOffscreenView()); }
 	const QAndroidOffscreenWebView * androidOffscreenWebView() const { return static_cast<const QAndroidOffscreenWebView*>(androidOffscreenView()); }

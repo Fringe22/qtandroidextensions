@@ -45,7 +45,7 @@
 #include "QAndroidFilePaths.h"
 
 
-static QMutex paths_mutex_(QMutex::Recursive);
+static QRecursiveMutex paths_mutex_;
 static const char * const c_directorieshelper_class_ = "ru/dublgis/androidhelpers/DirectoriesHelper";
 
 const QLatin1String
@@ -132,7 +132,7 @@ const QStringList & QAndroidFilePaths::ExternalFilesDirectories(const QString & 
 			else
 			{
 				// Using hack code to find external storage directories
-				QString std_card_path = ExternalFilesDirectory(QString::null);
+                QString std_card_path = ExternalFilesDirectory(QString());
 				dirs.push_back(std_card_path);
 				QString package_name = QAndroidQPAPluginGap::Context().callString("getPackageName");
 				const QStringList & storages = QAndroidStorages::externalStorages();
@@ -166,7 +166,11 @@ const QStringList & QAndroidFilePaths::ExternalFilesDirectories(const QString & 
 				"Landroid/content/Context;Ljava/lang/String;",
 				QAndroidQPAPluginGap::Context().jObject(),
 				(type.isEmpty())? jobject(0): QJniLocalRef(type).jObject());
+#if QT_VERSION_MAJOR<6
 			dirs = paths.split(QLatin1Char('\n'), QString::SkipEmptyParts);
+#else
+            dirs = paths.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+#endif
 			if (dirs.isEmpty())
 			{
 				qWarning() << "Failed to get dirs from getExternalFilesDirs(), falling back to getExternalFilesDir().";

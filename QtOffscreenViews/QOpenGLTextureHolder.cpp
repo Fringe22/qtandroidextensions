@@ -36,9 +36,16 @@
 
 #include <GLES2/gl2.h>
 #include <GLES2/gl2ext.h>
-#include <QtOpenGL/QGLWidget>
 #include <QtCore/QCoreApplication>
 #include "QOpenGLTextureHolder.h"
+
+#if QT_VERSION_MAJOR<6
+#include <QtOpenGL/QGLWidget>
+#else
+#include <QtOpenGLWidgets/QtOpenGLWidgets>
+typedef QOpenGLWidget QGLWidget;
+typedef QOpenGLShader QGLShader;
+#endif
 
 static const GLuint c_vertex_coordinates_attr  = 0;
 static const GLuint c_texture_coordinates_attr = 1;
@@ -101,7 +108,7 @@ static inline void QRectFToVertexArray(const QRectF & r, GLfloat * array)
 
 QGLShaderProgram * QOpenGLTextureHolder::GetBlitProgram(GLenum target)
 {
-	#if !defined(QT_OPENGL_ES_2)
+    #if !defined(QT_OPENGL_ES_2) && !defined (QT_FEATURE_opengles2)
 		qFatal("GetBlitProgram should not be called if not using OpenGL ES 2.");
 		Q_UNUSED(target);
 		return 0; // Not supported by current GL version!
@@ -216,7 +223,7 @@ void QOpenGLTextureHolder::blitTexture(const QRect & targetRect, const QRect & s
 		return;
 	}
 
-	#if defined(QT_OPENGL_ES_2)
+    #if defined(QT_OPENGL_ES_2) || defined (QT_FEATURE_opengles2)
 		glDisable(GL_STENCIL_TEST);
 		glDisable(GL_DEPTH_TEST);
 		// glDisable(GL_SCISSOR_TEST);
@@ -339,7 +346,7 @@ void QOpenGLTextureHolder::drawTexture(const QRectF & rect, const QRectF & bitma
 	GLfloat vertexArray[4*2];
 	QRectFToVertexArray(rect, vertexArray);
 
-	#if !defined(QT_OPENGL_ES_2)
+    #if !defined(QT_OPENGL_ES_2) && !defined (QT_FEATURE_opengles2)
 		glVertexPointer(2, GL_FLOAT, 0, vertexArray);
 		glTexCoordPointer(2, GL_FLOAT, 0, texCoordArray);
 
@@ -419,7 +426,11 @@ void QOpenGLTextureHolder::allocateTexture(const QImage & qimage, GLenum texture
 	}
 	else
 	{
+#if QT_VERSION_MAJOR<6
 		gl_image = QGLWidget::convertToGLFormat(qimage);
+#else
+        gl_image = qimage.copy();
+#endif
 		if (gl_image.isNull())
 		{
 			qCritical()<<"Failed to convert QImage to GL format!";

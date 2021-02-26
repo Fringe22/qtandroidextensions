@@ -244,9 +244,11 @@ const QStringList & externalStorages()
     {
         devs.remove(*it);
     }
-
+#if QT_VERSION_MAJOR <6
     ret = devs.toList();
-
+#else
+    ret = devs.values();
+#endif
     qDebug()<<"Found storages:"<<ret.join(", ");
 
     return ret;

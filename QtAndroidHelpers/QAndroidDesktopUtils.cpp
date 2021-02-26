@@ -353,7 +353,11 @@ QStringList getInstalledAppsList()
 	QJniClass du(c_full_class_name_);
 	QAndroidQPAPluginGap::Context activity;
 	QString list = du.callStaticParamString("getInstalledAppsList", "Landroid/content/Context;", activity.jObject());
+#if QT_VERSION_MAJOR <6
 	return list.split(QChar('\n'), QString::SkipEmptyParts);
+#else
+    return list.split(QChar('\n'), Qt::SkipEmptyParts);
+#endif
 }
 
 
@@ -393,7 +397,7 @@ QString getUniqueDeviceId()
 				}
 				else
 				{
-					device_id = QString::null;
+                    device_id = QString();
 				}
 			}
 		}
@@ -425,11 +429,19 @@ QStringList getUserLocaleNames()
 	QJniClass du(c_full_class_name_);
 	if (du.jClass())
 	{
+#if QT_VERSION_MAJOR <6
 		return du.callStaticParamString(
 			"getUserLocaleNames",
 			"Landroid/content/Context;",
 			QAndroidQPAPluginGap::Context().jObject())
 			.split(QLatin1Char('\n'), QString::SkipEmptyParts);
+#else
+        return du.callStaticParamString(
+            "getUserLocaleNames",
+            "Landroid/content/Context;",
+            QAndroidQPAPluginGap::Context().jObject())
+            .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+#endif
 	}
 	else
 	{
@@ -512,6 +524,7 @@ QString getBackgroundLocationPermissionLabel()
 	else
 	{
 		qCritical() << "Null class:" << c_full_class_name_;
+        return QString();
 	}
 }
 

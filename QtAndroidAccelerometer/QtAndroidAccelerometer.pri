@@ -1,8 +1,10 @@
 
-android-g++ {
+android-* {
 
-INCLUDEPATH += $$PWD
+INCLUDEPATH += $$PWD $$PWD/..
+!equals(QT_MAJOR_VERSION,6){
 QT += sensors
+}
 
 HEADERS += \
 	$$PWD/QAndroidAccelerometer.h \

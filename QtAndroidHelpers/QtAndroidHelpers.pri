@@ -1,7 +1,7 @@
 
-android-g++ {
+android-* {
 
-INCLUDEPATH += $$PWD
+INCLUDEPATH += $$PWD $$PWD/..
 
 HEADERS += \
     $$PWD/QAndroidSharedPreferences.h \
